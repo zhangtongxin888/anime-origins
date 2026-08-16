@@ -38,24 +38,23 @@ npm run dev
 
 ```bash
 npm run lint
-npm run typecheck
 npm test
 ```
 
-`npm test` runs the type checker, creates a production vinext build, and checks
+`npm test` creates a production Next.js build, runs the type checker, and checks
 every public route, canonical metadata, structured data, security headers,
 robots, sitemap coverage, and finished artwork.
 
-## Cloudflare deployment
+## Vercel deployment
 
-The formal host is prepared for Cloudflare Workers. The build generates the
-worker configuration at `dist/server/wrangler.json`.
+The formal host is Vercel. Link this independent repository to its own Vercel
+project and deploy the production branch from the repository root.
 
 ```bash
-npm run deploy:cloudflare
+npm run deploy:vercel
 ```
 
 Do not deploy from Sites. The existing Sites project
 `appgprj_6a80196f14dc81919862e96aa85fefca` is design-only and must not receive the
-production domain. Domain binding, DNS changes, and Search Console submission are
-performed only during an explicitly released production window.
+production domain. The production domain uses the apex host, with `www`
+permanently redirected to it.
